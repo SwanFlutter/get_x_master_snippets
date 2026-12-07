@@ -2,6 +2,15 @@
 
 All notable changes to the "get-x-master-snippets" extension will be documented in this file.
 
+## [1.0.7] - 2026-12-07
+
+### Changed
+- Snippet imports switched from `package:flutter/material.dart` to `package:material_ui/material_ui.dart` in widget, page, theme, main, form and splash templates
+
+### Docs
+- README rewritten to match the actual snippet prefixes, wrap commands and requirements
+- INSTALL.md updated for the 1.0.7 package
+
 ## [1.0.6] - 2026-06-12
 
 

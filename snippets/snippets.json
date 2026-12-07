@@ -424,7 +424,7 @@
     "GetXMasterTheme Snippet": {
         "prefix": "getxmastertheme",
         "body": [
-            "import 'package:flutter/material.dart';",
+            "import 'package:material_ui/material_ui.dart';",
             "final ThemeData appThemeData = ThemeData(",
             "\tprimaryColor: Colors.blueAccent,",
             "\taccentColor: Colors.blue,",
@@ -517,7 +517,7 @@
     "GetXMasterPageView Snippet": {
         "prefix": "getxmasterpage",
         "body": [
-            "import 'package:flutter/material.dart';",
+            "import 'package:material_ui/material_ui.dart';",
             "import 'package:get_x_master/get_x_master.dart';",
             "",
             "class ${1:My}Page extends GetView<$1Controller> {",
@@ -539,7 +539,7 @@
     "GetXMasterPageView with State Mixin Snippet": {
         "prefix": "getxmasterpagestatemixin",
         "body": [
-            "import 'package:flutter/material.dart';",
+            "import 'package:material_ui/material_ui.dart';",
             "import 'package:get_x_master/get_x_master.dart';",
             "",
             "class ${1:My}Page extends GetView<$1Controller> {",
@@ -561,7 +561,7 @@
     "GetXMasterPageVoid Snippet": {
         "prefix": "getxmasterpagevoid",
         "body": [
-            "import 'package:flutter/material.dart';",
+            "import 'package:material_ui/material_ui.dart';",
             "import 'package:get_x_master/get_x_master.dart';",
             "",
             "class ${1:My}Page extends StatelessWidget {",
@@ -746,7 +746,7 @@
     "GetXMasterMain Snippet": {
         "prefix": "getxmastermain",
         "body": [
-            "import 'package:flutter/material.dart';",
+            "import 'package:material_ui/material_ui.dart';",
             "import 'package:get_x_master/get_x_master.dart';",
             "",
             "void main() {",
@@ -919,7 +919,7 @@
     "GetButtonWidget Snippet": {
         "prefix": "getxmasterbuttonwidget",
         "body": [
-            "import 'package:flutter/material.dart';",
+            "import 'package:material_ui/material_ui.dart';",
             "class CustomButton extends Container {",
             "\tfinal Function function;",
             "\tfinal String text;",
@@ -974,7 +974,7 @@
     "GetFABWidget Snippet": {
         "prefix": "getxmasterfabwidget",
         "body": [
-            "import 'package:flutter/material.dart';",
+            "import 'package:material_ui/material_ui.dart';",
             "class CustomFAB extends StatelessWidget {",
             "\tfinal Function function;",
             "\tfinal Color bgColor;",
@@ -1008,7 +1008,7 @@
     "GetForm Snippet": {
         "prefix": "getxmasterformwidget",
         "body": [
-            "import 'package:flutter/material.dart';",
+            "import 'package:material_ui/material_ui.dart';",
             "import 'package:get_x_master/get_x_master.dart';",
             "",
             "class ${1:Custom}Form extends Container {",
@@ -1651,7 +1651,7 @@
     "Get Splash Page": {
         "prefix": "getxmastersplashpage",
         "body": [
-            "import 'package:flutter/material.dart';",
+            "import 'package:material_ui/material_ui.dart';",
             "import 'package:get_x_master/get_x_master.dart';",
             "class SplashPage extends StatefulWidget {",
             "@override",

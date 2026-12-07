@@ -4,371 +4,222 @@
 
 # GetX Master Snippets
 
-Extension made for you, who also uses this powerful library and doesn't like to waste time.
-To that extent, you find snippets of snippets of code, or even entire classes, generated with just a few keystrokes, it's quick and easy.
+Snippets, right-click wrap commands and code actions for [GetX Master](https://pub.dev/packages/get_x_master) Flutter development.
 
-We came to make your development with [Get_X_Master](https://pub.dev/packages/get_x_master) easy!!!
-So get out front and start using, it's just 50 snippets, with fully intuitive prefixes, so you don't forget :D
+Type a prefix in a `.dart` file, press `Tab`, and a complete class, widget or function is generated with placeholders you can jump through.
 
-> The extension was made so that we can start a complete functional project without any necessary changes.
+> Start a complete functional project without writing boilerplate by hand.
 
+#### Download the extension on the [Marketplace](https://marketplace.visualstudio.com/items?itemName=sajjadkarimi.get-x-master-snippets)
 
-
-#### download extension on [MarketPlace](https://marketplace.visualstudio.com/items?itemName=sajjadkarimi.get-x-master-snippets)
-#### If you are with us until now or just arrived, you will also like this documentation that I have prepared with love to help you :heart: use GetX in an easy and intuitive way! know [getxmasterx_pattern](https://pub.dev/packages/get_x_master)  
 ## Requirements
-```
-vscode ^1.43.0
+
+```yaml
 dependencies:
   flutter:
     sdk: flutter
-  get_x_master: ^0.0.33
+  get_x_master: ^1.0.0
+  material_ui: <latest>   # snippets import package:material_ui/material_ui.dart
 ```
-## Comments
-**implementation**
->Import errors can appear until all files are created. 
->When all files are created, just import all dependencies to resolve all errors.  
 
-**Proposed structure -> subsequent changes will not change the current structure**
-```yaml
-- /app  
-    - /data
-        - /services
-          - service.dart
-        - /model
-          - model.dart
-        - /provider
-          - provider.dart
-    - /modules
-        - /name_module
-            - page.dart
-            - controller.dart
-            - binding.dart
-            - repository.dart
-            - /widgets
-              - reusable_module_widget.dart
-    - /global_widgets 
-      - reusable_global_widget.dart
-    - /routes
-        - my_routes.dart
-        - my_pages.dart
-    - /core
-      - /theme
-          - text_theme.dart   
-          - app_theme.dart  
-        - /utils
-          - /keys
-          - /helpers
-        - /values
-          - /strings
-          - /colors
-- main.dart  
-# proposed by william Silva 
+- VS Code `^1.2.0` (see `engines` in `package.json`)
+- Snippets are enabled for the `dart` language and activate in workspaces containing `pubspec.yaml`.
 
-examples available in this repository:  
-```
-[GetX Master documentation](https://github.com/kauemurakami/getx_pattern/)
+## Installation
 
-### [Understand more about this structure and much more in our proposed pattern](https://kauemurakami.github.io/getx_pattern/)
+- **Marketplace:** search for *GetX Master Snippets* or open the [listing](https://marketplace.visualstudio.com/items?itemName=sajjadkarimi.get-x-master-snippets).
+- **VSIX (offline):** run
+  ```bash
+  code --install-extension get-x-master-snippets-1.0.7.vsix
+  ```
+  or use **Extensions → ... → Install from VSIX...**. See [INSTALL.md](INSTALL.md) for the full guide.
 
-## Example
-[See complet exemple](https://github.com/kauemurakami/getx_snippets_extension/tree/master/examples)  
-not yet available
-## Features
-- [Classes](#classes)  
-  Here you will find snippets that generate incredible complete classes quickly and easily.  
-- [Functions and Variables](#functions-and-variables)  
-  Here you will find snippets that will help you to create various types of variables and functions quickly and easily.  
-- [Widgets](#widgets)  
-  Here you will find snippets that will help you create widgets quickly and easily.  
-- [Widgets Component](#widgets-components)  
-  Here you will find reusable widgets, made in a stateless widgets ready to be consumed by several widgets.  
+## Wrap commands
 
-## Wrap
-![](https://github.com/kauemurakami/get_snippets_extension/raw/master/examples/wraps.jpg)
+Select a widget in a Dart file, open the Command Palette (or right-click) and run:
 
+| Command | Wraps the selection in |
+| --- | --- |
+| `Wrap with GetX` | `GetX<Controller>(...)` |
+| `Wrap with GetBuilder` | `GetBuilder<Controller>(...)` |
+| `Wrap with Obx` | `Obx(() => ...)` |
+| `Wrap with ObxValue` | `ObxValue(...)` |
+| `Wrap with MultiObx` | `MultiObx(observables: [...], ...)` |
+| `Wrap with GetBuilderObs` | `GetBuilderObs<Controller>(...)` |
+| `Wrap with GetAsyncBuilder.stream` | `GetAsyncBuilder<T>.stream(...)` |
+| `Wrap with GetAsyncBuilder.future` | `GetAsyncBuilder<T>.future(...)` |
 
-## Classes
-### getxmastermain
-Quickly rewrite your file **main.dart**  
-**getmain** snippet will bring you the complete class, you just need to set your **home**  
-**Using:** In your main class, delete **all** the content and start writing **getmain**,  
-wait for the snippet and that's it !
+A code-action lamp is also registered for `*.dart` files.
 
-![](https://github.com/kauemurakami/get_snippets_extension/raw/master/examples/getmain.gif)
+> The legacy `alt+x`, `alt+g` and `alt+o` shortcuts are deprecated: they now show a notice pointing to the code-action lamp.
 
-### getxmastermodel
-Create classes for your objects quickly and easily.    
-**getmodel** snippet a complete model will return, with the functions fromJson and toJson.   
-**Using:** In an empty file, start writing **getmodel**,  
-Wait for the snippet, name your class and you're done
+## Snippet catalog
 
-![](https://github.com/kauemurakami/get_snippets_extension/raw/master/examples/getmodel.gif)
+Prefixes are case-sensitive. `${1:...}`-style placeholders can be navigated with `Tab`.
 
-### getxmasterrxmodel
-Create classes observable along with a dart class for your objects quickly and easily.    
-**getxmasterrxmodel** snippet a complete model will return, with the functions fromJson and toJson.   
-**Using:** In an empty file, start writing **getrxmodel**,  
-Wait for the snippet, name your class and you're done
+### App, pages and controllers
 
-![](https://github.com/kauemurakami/get_snippets_extension/raw/master/examples/getrxmodel.gif)
+| Prefix | Generates |
+| --- | --- |
+| `getxmastermain` | `main.dart` with `GetMaterialApp` |
+| `getxmasterpage` | `GetView<Controller>` page |
+| `getxmasterpagestatemixin` | Page with `State` mixin |
+| `getxmasterpagevoid` | Stateless page |
+| `getxmastercontroller` | `GetXController` class |
+| `getxmastercontrollervoid` | Minimal controller |
+| `getxmastercontrollerstatemixin` | Controller with state mixin |
+| `getxmastercontrollerwithSingleGetTickerProviderMixin` | Controller with ticker provider |
+| `getxmastercontrollerlifecycle` | Controller with lifecycle methods |
+| `getxmastercontrollerfull` | Controller with reactive state, getters/setters and lifecycle |
+| `getxmastersplashpage` | Splash page |
 
-### getxmasterpage
-Quickly create, Stateless classes with widget and reactive features provided by [Get](https://pub.dev/packages/get), GetX,  
-**getpage** snippet, will bring you a complete stateless class, you only need to indicate:  
-- The name of your Page;  
-- The name of your Repository;  
-- The widget **parent** of **GetX**.
-- The name of your Controller,
-- The widget child of **GetX**.  
-**Using:** When creating a file ***my_page.dart*** empty, you can start by writing **getpage**,  
-wait for the snippet, define the necessary data and ready!!  
->> **IMPORTANT TIP:** To take full advantage of using this extension, when generating classes with more than one attribute to be defined, you can define them sequentially, every full word press **TAB** to go to the next expected attribute, many snippets do that.
+### Models, services and dependency injection
 
-![](https://github.com/kauemurakami/get_snippets_extension/raw/master/examples/getpage.gif)
+| Prefix | Generates |
+| --- | --- |
+| `getxmastermodel` | Model with `fromJson` / `toJson` |
+| `getxmasterrxmodel` | Reactive model with `fromJson` / `toJson` |
+| `getxmasterrepository` | Repository class |
+| `getxmasterprovider` | Provider class (http) |
+| `getxmasterproviderdio` | Provider class (Dio) |
+| `getxmasterservice` | Service class |
+| `getxmasterbinding` | `Bindings` class |
+| `getxmastertheme` | `ThemeData` |
+| `getxmasterput` | `Get.put(...)` |
+| `getxmasterfind` | `Get.find(...)` |
+| `getxmasterlazyPut` | `Get.lazyPut(...)` |
+| `getxmastersmartLazyPut` | Smart `lazyPut` |
+| `getxmastersmartPut` | Smart `put` |
+| `getxmastersmartPutIf` | Conditional smart `put` |
+| `getxmasterlazyManage` | Lazy dependency management |
+| `getxmastergetter` | Static getter via `Get.smartFind<T>()` |
 
-### getxmasterpagesroutes
-Quickly create, a class to manage your Routes with [Get](https://pub.dev/packages/get_x_master)  
-**getxmasterroutepages** snippet, will bring you a complete Route class, you just need to add more routes.  
-**Using:** When creating a file ***app_pages.dart*** empty, you can start by writing **getpagesroutes**,  
-wait for the snippet and that's it !  
-We decided to separate your routes from their ** getpage ** functions through a ** part and part of ** so that your file is smaller and can make it easier to refactor your project, changing your routepage only in its ** app_routes file constant. dart **
+### Routes
 
-![](https://github.com/kauemurakami/get_snippets_extension/raw/master/examples/getpagesroutes.gif)
+| Prefix | Generates |
+| --- | --- |
+| `getxmasterpagesroutes` | `GetPage` list / pages file |
+| `getxmasterpageroute` | Single `GetPage` |
+| `getxmasterroutes` | Route constants class |
+| `getxmasterroute` | Single route constant |
+| `getxmasterargs` | `Get.arguments` |
+| `getxmastertoNamed` | `Get.toNamed(...)` |
+| `getxmasteroffNamed` | `Get.offNamed(...)` |
+| `getxmasteroffAllNamed` | `Get.offAllNamed(...)` |
+| `getxmasterto` | `Get.to(...)` |
+| `getxmasteroff` | `Get.off(...)` |
+| `getxmasteroffAll` | `Get.offAll(...)` |
 
-### getxmasterpageroute
-Now that you have the routes class, easily add another route with navigation [Get](https://pub.dev/packages/get)  
-**getpageroute** snippet, will bring you complete route, you will only define the url and your page in an easy way.  
-**Using:** Inside the file ***app_pages.dart***, in our class created with *getpagesroutes*, you can start by writing **getpageroute** for adding new route page !  
-wait for the snippet and that's it !
+### Observables and state
 
-![](https://github.com/kauemurakami/get_snippets_extension/raw/master/examples/getpageroute.gif)
+| Prefix | Generates |
+| --- | --- |
+| `getxmasterfinal` | Observable `final` variable |
+| `getxmasterfinal_` | Private observable `final` variable |
+| `getxmasterget` | Getter |
+| `getxmasterget_` | Private getter |
+| `getxmasterset` | Setter |
+| `getxmasterset_` | Private setter |
+| `getxmasterrx` | `Rx<T>` |
+| `getxmasterrxlist` | `RxList<T>` |
+| `getxmasterbool` | `RxBool` |
+| `getxmasterdouble` | `RxDouble` |
+| `getxmasterint` | `RxInt` |
+| `getxmasterupdate` | `update()` |
+| `getxmasterupdateids` | `update(['id'])` |
 
-### getxmasterroutes
-Now that you have our App Pages class in our **app_pages.dart** file, let's create a new file at the same level, within the routes folder.  
-Give it the name **app_routes**, it will only be responsible for saving your routes in constants, this will facilitate the **location** of your routes and you can exchange all the flames of a **single** route just by changing the value of your constant for that. So come on.  
-with the **app_routes.dart** file created, start typing **getroutes**.  
-This will return us a small abstract class with its constants and some example routes :D 
+### Widgets
 
-![](https://github.com/kauemurakami/get_snippets_extension/raw/master/examples/getroutes.gif)
+| Prefix | Generates |
+| --- | --- |
+| `getxmasterx` | `GetX<Controller>` widget |
+| `getxmasterobx` | `Obx(() => ...)` |
+| `getxmasterobxvalue` | `ObxValue(...)` |
+| `getxmasterobxvalue2` | `ObxValue(...)` (variant) |
+| `getxmastermultiObx` | `MultiObx(...)` |
+| `getxmastergetbuilder` | `GetBuilder<Controller>` |
+| `getxmastergetbuilderobs` | `GetBuilderObs<Controller>` |
+| `getxmastervaluebuilder` | `ValueBuilder(...)` |
+| `getxmasterasyncstream` | `GetAsyncBuilder.stream` with `onEmpty`, `onError` (retry) and `onSuccess` |
+| `getxmasterasyncfuture` | `GetAsyncBuilder.future` with `onSuccess` |
+| `getxmasterlist` | Reactive `ListView` |
+| `getxmasterlistdismissible` | `ListView` with `Dismissible` items |
 
-### getroute
-Now that you have the routes class, easily add another route with navigation [Get](https://pub.dev/packages/get)  
-**getroute** snippet, will bring you complete route, you will only define the url and your page in an easy way.  
-**Using:** Inside the file ***app_routes.dart***, in our class created with *getroutes*, you can start by writing **getroute**,  
-wait for the snippet and that's it !
+### UI helpers and reusable widgets
 
-![](https://github.com/kauemurakami/get_snippets_extension/raw/master/examples/getroute.gif)
+| Prefix | Generates |
+| --- | --- |
+| `getxmasterbutton` | Button widget |
+| `getxmasterbuttonwidget` | Reusable `Container` button |
+| `getxmasterfab` | `FloatingActionButton` |
+| `getxmasterfabwidget` | Reusable FAB |
+| `getxmasterformwidget` | Custom form widget |
+| `getxmastermywidget` | Custom widget |
+| `getxmastersnackbar` | `Get.snackbar(...)` |
+| `getxmasterdialog` | `Get.dialog(...)` |
+| `getxmasterdefaultdialog` | `Get.defaultDialog(...)` |
+| `getxmasterbottomsheet` | `Get.bottomSheet(...)` |
 
+### Lifecycle and workers
 
-### getxmastercontroller
-Quickly create Controller classes with RxController from [Get](https://pub.dev/packages/get).  
-**getcontroller** snippet, will bring you a complete Controller class.  
-**Using:** When creating a new file ***my_controller.dart*** empty, start writing **getcontroller**,  
-wait for the snippet, set the data and you're done!
+| Prefix | Generates |
+| --- | --- |
+| `onInit` | `@override onInit()` with `super.onInit()` |
+| `onReady` | `@override onReady()` |
+| `onClose` | `@override onClose()` |
+| `onDelete` | `@override onDelete()` |
+| `getxmasterlifecycle` | `onInit` + `onReady` + `onClose` |
+| `getxmasterworkerever` | `ever()` |
+| `getxmasterworkeronce` | `once()` |
+| `getxmasterworkerdebounce` | `debounce()` |
+| `getxmasterworkerinterval` | `interval()` |
+| `getxmasterworkers` | All four workers |
 
-![](https://github.com/kauemurakami/get_snippets_extension/raw/master/examples/getcontroller.gif)
-Or, for a **simple controller**, **getcontrollervoid**.
+### GetXStorage
 
-### getxmasterrepository
-Quickly create Repository classes for your entities.  
-**getrepository** snippet, will bring you a complete Repository class, including an example of a complete crud that complements itself when you generate the provider with *getxmasterprovider*.  
-**Using:** When creating a new file ***my_repository.dart*** empty, start writing **getrepository**,  
-wait for the snippet, set the data and you're done !
+| Prefix | Generates |
+| --- | --- |
+| `getxmasterXStorageInit` | Storage initialization |
+| `getxmasterXStorageInstance` | Storage instance |
+| `getxmasterXStorageWrite` | Write value |
+| `getxmasterXStorageRead` | Read value |
+| `getxmasterXStorageWriteList` | Write list |
+| `getxmasterXStorageReadList` | Read list |
+| `getxmasterXStorageHasData` | Has data |
+| `getxmasterXStorageRemove` | Remove key |
+| `getxmasterXStorageErase` | Erase container |
+| `getxmasterXStorageListen` | Listen |
+| `getxmasterXStorageListenKey` | Listen to key |
+| `getxmasterXStorageChangeValue` | Change value |
+| `getxmasterXStorageWriteIfNull` | Write if null |
+| `getxmasterXStorageCustomContainer` | Custom container |
 
-![](https://github.com/kauemurakami/get_snippets_extension/raw/master/examples/getrepository.gif)
+### Firebase
 
-### getprovider
-Quickly create Provider classes, to provide data to your application, either via API or local database.  
-**getprovider** snippet, will bring you a Provider class, including examples of a complete crud that can be consumed by the functions generated in the com *getrepository*.  
-**Using:** When creating a new file ***my_provider.dart*** empty, start writing **getprovider**,  
-wait for the snippet, set the data and you're done !
+| Prefix | Generates |
+| --- | --- |
+| `getxmasterfirebaseInstance` | Firebase instance |
+| `getxmasterfirebaseAuthState` | Auth state stream |
+| `getxmasterfirebaseLoginAnonymous` | Anonymous login |
+| `getxmasterfirebaseRegistrationEmailAndPassword` | Register with e-mail |
+| `getxmasterfirebaseLoginEmailAndPassword` | Login with e-mail |
+| `getxmasterfirebaseVerifyExistsEmail` | Verify e-mail exists |
+| `getxmasterfirebaseSendEmailVerification` | Send verification e-mail |
+| `getxmasterfirebaseEmailVerification` | Check e-mail verification |
+| `getxmasterfirebaseSignOut` | Sign out |
+| `getxmasterfirebaseCurrentUser` | Current user |
+| `getxmasterfirebaseDeleteUser` | Delete user |
+| `getxmasterfirebaseReauthenticateUser` | Reauthenticate |
+| `getxmasterfirebaseLoginSocialGoogle` | Google login |
+| `getxmasterfirebaseLoginSocialFacebook` | Facebook login |
+| `getxmasterfirebaseLoginSocialApple` | Apple login |
+| `getxmasterfirebaseLoginSocialTwitter` | Twitter login |
+| `getxmasterfirebaseLoginSocialGithub` | GitHub login |
 
-![](https://github.com/kauemurakami/get_snippets_extension/raw/master/examples/getprovider.gif)
+## Tips
 
-### getxmasterproviderdio
-Has the same purpose as getprovider, but for people who use Dio instead of http.
-
-![](https://github.com/kauemurakami/get_snippets_extension/raw/master/examples/getproviderdio.gif)
-
-### getxmastertheme
-
-This snippet will bring you a final ThemeData, where you can customize the entire theme of your application, such as texts, buttons, colors and more.   
-Start typing gettheme, wait for the snippet and go!
-![](https://github.com/kauemurakami/get_snippets_extension/raw/master/examples/gettheme.gif)
-
-
-## Functions and variables
-### getxmasterfinal and getfinal_
-Quickly create variables **final observável** for [Get](https://pub.dev/packages/get).  
-**getfinal** snippet, will bring you an observable final variable and its methods **get** and **set**.  
-**Using:** In any file that has the package [Get](https://pub.dev/packages/get), just start writing **getfinal**,  
-wait for the snippet, choice between private or not, set the variable name and you're done !
-
-![](https://github.com/kauemurakami/get_snippets_extension/raw/master/examples/getfinal.gif)
-
-### getxmasterset and getset_
-Quickly create a function **set** for an observable [Get](https://pub.dev/packages/get).  
-**getset** snippet, will bring you a function to assign a value in your observable.  
-**Using:** In any file that has the package [Get](https://pub.dev/packages/get), just start writing **getset**,  
-wait for the snippet, choice between private or not, set the variable name and you're done !
-
-![](https://github.com/kauemurakami/get_snippets_extension/raw/master/examples/getset.gif)
-
-### getxmasterget and getget_
-Quickly create a function **get** para um observável [Get](https://pub.dev/packages/get).  
-**getget** snippet, will bring you a function to recover the value of your observable.  
-**Using:** In any file that has the package [Get](https://pub.dev/packages/get), just start writing **getget**,  
-wait for the snippet, choice between private or not ,set the variable name and you're done !
-
-![](https://github.com/kauemurakami/get_snippets_extension/raw/master/examples/getget.gif)
-
-### getxmasterwidget
-Quickly instantiate your custom widgets.    
-**getwidget** It only serves for you to retrieve a custom widget in a practical way.  
-**Using:** In any file that has the material, just start writing **getwidget**,  
-wait for the snippet, set the widget name and you're done !
-
-### getx
-A simple getx Widget with shortcuts for controller name will return**getx**.  
-It only serves for you to retrieve a custom widget in a practical way.  
-**Using:** In any file that has the material, just start writing **getx**,  
-wait for the snippet, set the widget name and you're done !
-
-### getxmasterargs
-Quickly retrieve items sent from other locations.    
-**getargs** 
-it will simply return a GetX object, Get.arguments, if you have sent any value through it, otherwise it will be empty or null.  
-**Using:** In any empty file that imports Get, start typing **getargs**,  
-wait for the snippet, seven the parameter name or retrieve all the arguments and and you're done !
-![](https://github.com/kauemurakami/get_snippets_extension/raw/master/examples/getargs.gif)
-
-## Widgets
-### getxmasterlist
-Quickly create a widget **GetX** from [Get](https://pub.dev/packages/get) containing a functional dynamic list, consuming your controller .  
-**getlist** this snippet will bring you the [Get](https://pub.dev/packages/get) widget, GetX, along with
-some optional attributes and its builder function, which in turn contains a listview.separated with a child listtile to display values.  
-**Using:** In any file that has the package [Get](https://pub.dev/packages/get), just start writing **getlist**,  
-wait for the snippet, set the variable name and you're done !  
-> Notice that in the example we are using ***initState*** to enter a value for our variable. 
->We did this so that you can see that a statefull widget is not necessary when using ***Get***, you could start your page by calling >a ***controller function*** that retrieves all your users and inserting them into a ***variable in your controller***, for example, then just use >the same controller your controller inside the GetX widget.
-
-![](https://github.com/kauemurakami/get_snippets_extension/raw/master/examples/getxlist.gif)
-### result
-![](https://github.com/kauemurakami/get_snippets_extension/raw/master/examples/getxlist.jpeg)
-
-### getxmasterlistdismissible
-Quickly create a GetX widget from [Get](https://pub.dev/packages/get) containing a fully configured listview and dismissible widgets.  
-**getlistdismissible** it will bring you, a GetX Widget, a ListView containing a Dismissible ready to use, you can drag from beginning to end to edit or from end to beginning to delete, just create your functions in the controller.  
-**Using:** In any widget that has the Get package, start writing **getlistdismissible**,  
-wait for the snippet, set the variable and function name and you're done !  
-
-![](https://github.com/kauemurakami/get_snippets_extension/raw/master/examples/getxlistdismissible.gif)
-### result
-![](https://github.com/kauemurakami/get_snippets_extension/raw/master/examples/getxlistdismissibleresult.gif)
-
-### getxmasterfab
-Quickly create a FloatingActionButton widget.  
-**getfab** A simple FloatingActionButton will return.  
-**Using:** In any file that contains the material, start writing **getfab**,  
-wait for the snippet, set the variable and function and you're done !  
-
-![](https://github.com/kauemurakami/get_snippets_extension/raw/master/examples/getfab.gif)
-
-### getxmasterbutton
-Quickly create a RaisedButton widget.  
-**getbutton** A simple RaisedButton will return.  
-**Using:** In any file that contains the material, start writing **getbutton**,  
-wait for the snippet, set the variable and function and you're done !  
-
-![](https://github.com/kauemurakami/get_snippets_extension/raw/master/examples/getbutton.gif)
-
-## Widgets Components
-he widgets component snippets were created thinking about those, who like me, like reusable componentizat widgets.
-They will bring you a complete widget with input values, so you can use it at different times
-
-### getxmasterformwidget
-<pre>
-dependencies:
-  validators: ^2.0.0
-</pre>
-Quickly create a GetX widget from [Get](https://pub.dev/packages/get) containing a fully customized form widget.  
-**getformwidget** You will be returned with a GetX Widget containing a functional form.  
-**Using:** In any widget that has the Get package and material/cupertino, start writing **getformwidget**,  
-Wait for the snippet, and that's it, now just use this widget component in the view you want, and you can customize it or not !
->**Note** that we are not initializing our controller in the example. This is because we are assuming that you are calling this form in a "login" class, where we start it.
->This is because the view that is consuming this widget has the same controller, this was possible because we used 'asignId: true' in our GetX widget 
-
-![](https://github.com/kauemurakami/get_snippets_extension/raw/master/examples/getxformwidget.gif)
-
-### getxmasterbuttonwidget
-Create a reusable button quickly and easily. and dismissible widgets.  
-**getbuttonwidget** You will be returned with a button that can be reused in different locations, so we set parameters to facilitate customizing taking into account the context it is inserted in.  
-**Using:** In any widget that has the material, start writing **getbuttonwidget**,  
-wait for the snippet, and ready, now just use it wherever you want !  
-
-![](https://github.com/kauemurakami/get_snippets_extension/raw/master/examples/getxmasterfabwidget.gif)
-
-### getfabwidget
-Create a reusable button quickly and easily. and dismissible widgets.  
-**getfabwidget** You will be returned with a fab button that can be reused in different locations, so we set parameters to facilitate customizing taking into account the context it is inserted in.  
-**Using:** In any widget that has the Get package, start writing **getfabwidget**,  
-wait for the snippet, set the variable and function name and you're done !  
-
-![](https://github.com/kauemurakami/get_snippets_extension/raw/master/examples/getbuttonwidget.gif)
-
-
-### More awesome Snippets
-getrx  
-getxmasterrxlist  
-getxmastercontrollerwithstatemixin  
-getxmastercontrollerwithSingleGetTickerProviderMixin  
-getmain  
-getxmasterpagestatemixin  
-getxmastercontrollerstatemixins    
-getxmastersplash  
-getxmasterobxvalue  
-getxmastervaluebuilder  
-getxmasterService  
-getxmasterBinding  
-getxmasterSplashPage  
-getxmasterPut  
-getxmasterFind  
-getxmasterLazyPut  
-getxmasterSnackbar  
-getxmasterDefaultDialog  
-getxmasterDialog  
-getxmasterBottomSheet  
-getxmasteronInit  
-getxmasteronReady  
-getxmasteronClose  
-getxmasterToNamed  
-getxmasterOffNamed  
-getxmasterOffAllNamed  
-getxmasterTo  
-getxmasterOff  
-getxmasterOffAll  
-getxmasterStorage  
-getxmasterStorageWrite  
-getxmasterStorageRead  
-getxmasterfirebaseInstance  
-getxmasterfirebaseAuthState  
-getxmasterfirebaseLoginAnonymous  
-getxmasterfirebaseRegistrationEmailAndPassword  
-getxmasterfirebaseLoginEmailAndPassword  
-getxmasterfirebaseVerifyExistsEmail  
-getxmasterfirebaseSendEmailVerification  
-getxmasterfirebaseEmailVerification  
-getxmasterfirebaseSignOut  
-getxmasterfirebaseCurrentUser  
-getxmasterfirebaseDeleteUser  
-getxmasterfirebaseReauthenticateUser  
-getxmasterfirebaseLoginSocialGoogle  
-getxmasterfirebaseLoginSocialFacebook  
-getxmasterfirebaseLoginSocialApple  
-getxmasterfirebaseLoginSocialTwitter  
-getxmasterfirebaseLoginSocialGithub  
+- Import errors can appear until all files are created; import the generated files and the GetX Master package to resolve them.
+- When a snippet has several placeholders, press `Tab` to jump to the next one.
+- See [CHANGELOG.md](CHANGELOG.md) for what changed in each release.
 
 **Enjoy!**
-
------------------------------------------------------------------------------------------------------------

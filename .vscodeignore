@@ -1,0 +1,16 @@
+.git/**
+.gitignore
+.mimosa/**
+.qodo/**
+.vscode/**
+node_modules/**
+package-lock.json
+tslint.json
+vss-extension.json
+overview.md
+INSTALL.md
+examples/**
+images/**
+*.vsix
+*.png
+*.map
